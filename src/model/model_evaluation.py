@@ -13,25 +13,25 @@ from src.logger import logging
 # Below code block is for production use
 # -------------------------------------------------------------------------------------
 # Set up DagsHub credentials for MLflow tracking
-# dagshub_token = os.getenv("CAPSTONE_TEST")
-# if not dagshub_token:
-#     raise EnvironmentError("CAPSTONE_TEST environment variable is not set")
+dagshub_token = os.getenv("CAPSTONE_TEST")
+if not dagshub_token:
+    raise EnvironmentError("CAPSTONE_TEST environment variable is not set")
 
-# os.environ["MLFLOW_TRACKING_USERNAME"] = dagshub_token
-# os.environ["MLFLOW_TRACKING_PASSWORD"] = dagshub_token
+os.environ["MLFLOW_TRACKING_USERNAME"] = dagshub_token
+os.environ["MLFLOW_TRACKING_PASSWORD"] = dagshub_token
 
-# dagshub_url = "https://dagshub.com"
-# repo_owner = "shishupal78008"
-# repo_name = "mlops-capstone-project"
+dagshub_url = "https://dagshub.com"
+repo_owner = "shishupal78008"
+repo_name = "mlops-capstone-project"
 
-# # Set up MLflow tracking URI
-# mlflow.set_tracking_uri(f'{dagshub_url}/{repo_owner}/{repo_name}.mlflow')
+# Set up MLflow tracking URI
+mlflow.set_tracking_uri(f'{dagshub_url}/{repo_owner}/{repo_name}.mlflow')
 # -------------------------------------------------------------------------------------
 
 # Below code block is for local use
 # -------------------------------------------------------------------------------------
-mlflow.set_tracking_uri('https://dagshub.com/shishupal78008/mlops-capstone-project.mlflow')
-dagshub.init(repo_owner='shishupal78008', repo_name='mlops-capstone-project', mlflow=True)
+# mlflow.set_tracking_uri('https://dagshub.com/shishupal78008/mlops-capstone-project.mlflow')
+# dagshub.init(repo_owner='shishupal78008', repo_name='mlops-capstone-project', mlflow=True)
 # -------------------------------------------------------------------------------------
 
 
