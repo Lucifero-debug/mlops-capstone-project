@@ -31,8 +31,8 @@ warnings.filterwarnings("ignore")
 
 # Below code block is for local use
 # -------------------------------------------------------------------------------------
-mlflow.set_tracking_uri('https://dagshub.com/vikashdas770/YT-Capstone-Project.mlflow')
-dagshub.init(repo_owner='vikashdas770', repo_name='YT-Capstone-Project', mlflow=True)
+mlflow.set_tracking_uri('https://dagshub.com/shishupal78008/mlops-capstone-project.mlflow')
+dagshub.init(repo_owner='shishupal78008', repo_name='mlops-capstone-project', mlflow=True)
 # -------------------------------------------------------------------------------------
 
 
