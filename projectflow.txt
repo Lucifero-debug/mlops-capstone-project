@@ -110,7 +110,7 @@ If the path points to your Anaconda environment (e.g., C:\Users\Personal\anacond
     eksctl create cluster --name flask-app-cluster --region eu-north-1 --nodegroup-name flask-app-nodes --node-type t3.small --nodes 1 --nodes-min 1 --nodes-max 1 --managed
 
 40. Update kubectl Config(Once the cluster is created, eksctl will automatically update your kubectl config file. However, you can verify and set it manually using:)
-aws eks --region us-east-1 update-kubeconfig --name flask-app-cluster (This ensures your kubectl is pointing to the correct cluster.)
+aws eks --region eu-north-1 update-kubeconfig --name flask-app-cluster (This ensures your kubectl is pointing to the correct cluster.)
 
 41. Check EKS Cluster Configuration Ensure you can access your EKS cluster by running
     aws eks list-clusters
@@ -146,6 +146,7 @@ kubectl get svc flask-app-service
 49. Try externa-ip:5000 directly on url or on terminal : curl http://external-ip:5000
 curl http://a6bf6255d5f61470c9782b8955c98271-1409247973.us-east-1.elb.amazonaws.com:5000
 
+a9f67a94d134a4a2d89901e631cc8270-861179645.eu-north-1.elb.amazonaws.com:5000
 
 
 
@@ -179,7 +180,7 @@ global:
 scrape_configs:
   - job_name: "flask-app"
     static_configs:
-      - targets: ["a6bf6255d5f61470c9782b8955c98271-1409247973.us-east-1.elb.amazonaws.com:5000"]  # Replace with your app's External IP
+      - targets: ["http://a9f67a94d134a4a2d89901e631cc8270-861179645.eu-north-1.elb.amazonaws.com:5000"]  # Replace with your app's External IP
 
 
 
@@ -219,7 +220,7 @@ sudo apt update && sudo apt upgrade -y
 
 66. Open Grafana web UI: http://<ec2-public-ip>:3000 (username/pass - admin)
 
-67. Add Prometheus as a Data Source: http://54.81.71.206/:9090
+67. Add Prometheus as a Data Source: http://13.60.157.200//:9090
     click - Save and Test | Get started with building dashboards.
 
 
@@ -231,8 +232,8 @@ AWS Resource Cleanup:
 * Delete deployment - kubectl delete deployment flask-app
 * Delete service - kubectl delete service flask-app-service
 * Delete env var - kubectl delete secret capstone-secret
-* Delete EKS Cluster - eksctl delete cluster --name flask-app-cluster --region us-east-1
-* Verify Cluster Deletion - eksctl get cluster --region us-east-1
+* Delete EKS Cluster - eksctl delete cluster --name flask-app-cluster --region eu-north-1
+* Verify Cluster Deletion - eksctl get cluster --region eu-north-1
 * Delete artifacts of ECR and S3 (optional - delete ECR and S3)
 * Validate if Cloud Formation stacks are deleted.
 * Confirm service termination on AWS support chat.
